@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fact 3.3 . Let $f$ be the indicator of a complex $\\mathcal{F}\\subseteq 2^{[n]}$ . For every $\\varnothing\\neq S\\subseteq[n]$ and every $i\\in S$ , $|\\widehat{f}(S)|\\leq\\widehat{f}(\\{i\\})$ . In particular, $\\max_{\\varnothing\\neq S\\subseteq[n]}|\\widehat{f}(S)|=\\max_{i\\in[n]}\\widehat{f}(\\{i\\}).$ (3.1)",
+      "id": "source-result",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ F : Family n, downset F → ∀ S : Finset (Fin n), ∀ i ∈ S,\n    |unnormalizedWalsh F S| ≤ unnormalizedWalsh F {i}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-538ece73639828ca1f5ba5ffccbc7dccc22decfe",
+  "reading": {
+    "en": {
+      "contribution": "Both normalized coefficients carry the same positive factor, so the target cancels it and works with integer sums of signs.",
+      "credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+      "motivation": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently.",
+      "statement": "For the indicator of a downset, the absolute Walsh coefficient at a nonempty set is bounded by the singleton coefficient at every point in that set.",
+      "title": "A singleton bound for Walsh coefficients of downsets"
+    },
+    "zh": {
+      "contribution": "下闭族指示函数在非空集合处的 Walsh 系数绝对值，受该集合内任一点的单点系数控制。",
+      "credit": "Peter Frankl 与 Jian Wang 在所引固定版本给出此结果或其应用。",
+      "motivation": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。",
+      "statement": "下闭族指示函数在非空集合处的 Walsh 系数绝对值，受该集合内任一点的单点系数控制。",
+      "title": "下闭族 Walsh 系数的单点上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DC6-WalshCoefficientBound",
+  "review_scope": {
+    "boundary_cases": "Both normalized coefficients carry the same positive factor, so the target cancels it and works with integer sums of signs.",
+    "correspondence": {
+      "conclusion": "For the indicator of a downset, the absolute Walsh coefficient at a nonempty set is bounded by the singleton coefficient at every point in that set.",
+      "correspondence": "Both normalized coefficients carry the same positive factor, so the target cancels it and works with integer sums of signs.",
+      "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+      "hypotheses": "For the indicator of a downset, the absolute Walsh coefficient at a nonempty set is bounded by the singleton coefficient at every point in that set.",
+      "reviewer": "site-review-Bf3_jmtXTjwY-WVXjtk7fD6JSyMCSxcTA0MtLVdMdx0",
+      "scope": "Section 3, Fact 3.3 pointwise inequality, page 4",
+      "source_statement": "Both normalized coefficients carry the same positive factor, so the target cancels it and works with integer sums of signs."
+    },
+    "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+    "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+    "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+    "preparer": "site-publication-538ece73639828ca1f5ba5ffccbc7dccc22decfe",
+    "reviewer": "site-review-Bf3_jmtXTjwY-WVXjtk7fD6JSyMCSxcTA0MtLVdMdx0",
+    "source_sha256": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2",
+    "target_digest": "00df7ddae0c101bdd7581ff8ed12e1da0250f7ef0b96818f5d7e1aff7c054cfd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Frankl",
+      "Jian Wang"
+    ],
+    "locator": "Section 3, Fact 3.3 pointwise inequality, page 4",
+    "path": "README.md",
+    "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+    "revision": "538ece73639828ca1f5ba5ffccbc7dccc22decfe",
+    "sha256": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2"
+  },
+  "source_digest": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2",
+  "sources": {
+    "README.md": {
+      "sha256": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\nabbrev Family (n : ℕ) := Finset (Finset (Fin n))\n\ndef downset {n : ℕ} (F : Family n) : Prop :=\n  ∀ A ∈ F, ∀ B ⊆ A, B ∈ F\n\ndef unnormalizedWalsh {n : ℕ} (F : Family n) (S : Finset (Fin n)) : ℤ :=\n  ∑ A ∈ F, (-1 : ℤ) ^ (S ∩ A).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ F : Family n, downset F → ∀ S : Finset (Fin n), ∀ i ∈ S,\n    |unnormalizedWalsh F S| ≤ unnormalizedWalsh F {i}\n",
+    "state": "preparing",
+    "target_digest": "00df7ddae0c101bdd7581ff8ed12e1da0250f7ef0b96818f5d7e1aff7c054cfd"
+  },
+  "target_id": "proposition"
+}
