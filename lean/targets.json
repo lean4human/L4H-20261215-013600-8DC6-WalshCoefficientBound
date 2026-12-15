@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "00df7ddae0c101bdd7581ff8ed12e1da0250f7ef0b96818f5d7e1aff7c054cfd",
-      "source": {
-        "revision": "538ece73639828ca1f5ba5ffccbc7dccc22decfe",
-        "path": "README.md",
-        "sha256": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2",
-        "authors": [
-          "Peter Frankl",
-          "Jian Wang"
-        ],
-        "locator": "Section 3, Fact 3.3 pointwise inequality, page 4",
-        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "For the indicator of a downset, the absolute Walsh coefficient at a nonempty set is bounded by the singleton coefficient at every point in that set.",
@@ -36,7 +23,44 @@
           "title": "下闭族 Walsh 系数的单点上界",
           "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both normalized coefficients carry the same positive factor, so the target cancels it and works with integer sums of signs.",
+        "correspondence": {
+          "conclusion": "For the indicator of a downset, the absolute Walsh coefficient at a nonempty set is bounded by the singleton coefficient at every point in that set.",
+          "correspondence": "Both normalized coefficients carry the same positive factor, so the target cancels it and works with integer sums of signs.",
+          "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+          "hypotheses": "For the indicator of a downset, the absolute Walsh coefficient at a nonempty set is bounded by the singleton coefficient at every point in that set.",
+          "reviewer": "site-review-Bf3_jmtXTjwY-WVXjtk7fD6JSyMCSxcTA0MtLVdMdx0",
+          "scope": "Section 3, Fact 3.3 pointwise inequality, page 4",
+          "source_statement": "Both normalized coefficients carry the same positive factor, so the target cancels it and works with integer sums of signs."
+        },
+        "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+        "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+        "evidence": {
+          "audit_sha256": "915b04acbf33a05d9f88114a77b17744ca83d123986b3c05edff92f4f0199ce8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94ef2652fa6bc12f9486884414d7dee024666b2b699831f795f07756ef55219d"
+        },
+        "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+        "preparer": "site-publication-538ece73639828ca1f5ba5ffccbc7dccc22decfe",
+        "reviewer": "site-review-Bf3_jmtXTjwY-WVXjtk7fD6JSyMCSxcTA0MtLVdMdx0",
+        "source_sha256": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2",
+        "target_digest": "00df7ddae0c101bdd7581ff8ed12e1da0250f7ef0b96818f5d7e1aff7c054cfd"
+      },
+      "source": {
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 3, Fact 3.3 pointwise inequality, page 4",
+        "path": "README.md",
+        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+        "revision": "538ece73639828ca1f5ba5ffccbc7dccc22decfe",
+        "sha256": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2"
+      },
+      "state": "ready",
+      "target_digest": "00df7ddae0c101bdd7581ff8ed12e1da0250f7ef0b96818f5d7e1aff7c054cfd"
     }
   }
 }
