@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013600-8DC6-WalshCoefficientBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "00df7ddae0c101bdd7581ff8ed12e1da0250f7ef0b96818f5d7e1aff7c054cfd",
+      "source": {
+        "revision": "538ece73639828ca1f5ba5ffccbc7dccc22decfe",
+        "path": "README.md",
+        "sha256": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2",
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 3, Fact 3.3 pointwise inequality, page 4",
+        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For the indicator of a downset, the absolute Walsh coefficient at a nonempty set is bounded by the singleton coefficient at every point in that set.",
+          "title": "A singleton bound for Walsh coefficients of downsets",
+          "value": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently."
+        },
+        "zh": {
+          "statement": "下闭族指示函数在非空集合处的 Walsh 系数绝对值，受该集合内任一点的单点系数控制。",
+          "title": "下闭族 Walsh 系数的单点上界",
+          "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
+        }
+      }
+    }
+  }
 }
