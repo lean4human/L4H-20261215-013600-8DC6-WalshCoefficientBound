@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty indexing set yields no coordinate and no assertion. For a singleton the claim boils down to nonnegativity.",
+      "clause": "source-result",
+      "conclusion": "The absolute value of the unnormalized coefficient is bounded by the unnormalized singleton coefficient for the chosen coordinate.",
+      "definitions": "The integer sum over the family is the Walsh coefficient multiplied by the positive size of the Boolean cube.",
+      "dependencies": "The integer signs and sums encode the source’s finite character sums without using real division.",
+      "hypotheses": "The coordinate membership hypothesis makes the subset nonempty, and the family is downward closed.",
+      "nonvacuity": "For the downset consisting only of the empty set all the unequal-index and singleton coefficient tests have value one.",
+      "quantifiers": "Every downset, every indexing subset and each coordinate belonging to that subset are quantified.",
+      "scope_and_credit": "This is exactly the pointwise part of Fact three dot three. The following maximum identity is a consequence of it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94ef2652fa6bc12f9486884414d7dee024666b2b699831f795f07756ef55219d",
+  "repository": "lean4human/L4H-20261215-013600-8DC6-WalshCoefficientBound",
+  "reviewer_operation": "site-review-Bf3_jmtXTjwY-WVXjtk7fD6JSyMCSxcTA0MtLVdMdx0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim at Section 3, Fact 3.3 pointwise inequality, page 4 against the frozen source and its definitions. Scaling every Walsh coefficient by the common positive cube size leaves the singleton inequality equivalent.",
+  "source_digest": "bc78b57f9093c15c1f03245438f7cf3a9fdc53939e7c7e9873b078dd203397f2",
+  "target_id": "proposition"
+}
